@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CiudadAlerta · Gestión</title>
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body class="admin-body">
+<div class="admin-mobile-guard">Este panel está disponible solo en pantallas de escritorio.</div>
+<div class="admin-shell">
+  <aside class="admin-sidebar" aria-label="Navegación de administración">
+    <a class="admin-brand" href="/admin/dashboard">
+      <span class="admin-brand__dot"></span>
+      CiudadAlerta · Gestión
+    </a>
+    <nav class="admin-nav">
+      <a href="/admin/dashboard">Dashboard</a>
+      <a href="/admin/reportes">Reportes</a>
+      <a href="/admin/categorias">Categorías</a>
+      <a href="/reportes">Vista ciudadana</a>
+      <% if (usuario) { %><a href="/auth/logout">Cerrar sesión</a><% } %>
+    </nav>
+  </aside>
+  <div class="admin-content">
+    <main class="admin-main">

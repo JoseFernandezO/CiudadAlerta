@@ -1,0 +1,40 @@
+<%
+const iconName = typeof icon === 'undefined' ? 'empty' : icon;
+const titleText = typeof title === 'undefined' ? 'No hay contenido' : title;
+const messageText = typeof message === 'undefined' ? 'No encontramos resultados para mostrar.' : message;
+const actionLabelText = typeof actionLabel === 'undefined' ? '' : actionLabel;
+const actionHrefText = typeof actionHref === 'undefined' ? '#' : actionHref;
+%>
+
+<div class="empty-state card">
+    <div class="empty-icon" aria-hidden="true">
+        <% if (iconName === 'reportes') { %>
+            <svg viewBox="0 0 24 24" width="44" height="44" fill="none">
+                <path d="M6 3h9l3 3v15H6V3Z" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M15 3v3h3" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M8 10h8M8 14h8M8 18h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+        <% } else if (iconName === 'notificaciones') { %>
+            <svg viewBox="0 0 24 24" width="44" height="44" fill="none">
+                <path d="M12 22a2.2 2.2 0 0 0 2-1.3H10a2.2 2.2 0 0 0 2 1.3Z" fill="currentColor"/>
+                <path d="M18 16H6c1.3-1.2 2-2.5 2-5V9a4 4 0 1 1 8 0v2c0 2.5.7 3.8 2 5Z" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+        <% } else if (iconName === 'perfil') { %>
+            <svg viewBox="0 0 24 24" width="44" height="44" fill="none">
+                <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M4 21a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+        <% } else { %>
+            <svg viewBox="0 0 24 24" width="44" height="44" fill="none">
+                <path d="M4 12h16M12 4v16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+        <% } %>
+    </div>
+
+    <h3><%= titleText %></h3>
+    <p class="muted"><%= messageText %></p>
+
+    <% if (actionLabelText) { %>
+        <a class="btn-primary" href="<%= actionHrefText %>"><%= actionLabelText %></a>
+    <% } %>
+</div>

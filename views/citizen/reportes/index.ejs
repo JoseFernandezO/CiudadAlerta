@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CiudadAlerta</title>
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="site-header">
+  <nav class="navbar">
+    <a class="brand" href="/reportes">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 22s7-4.7 7-11a7 7 0 10-14 0c0 6.3 7 11 7 11Z" stroke="white" stroke-width="1.8"/>
+            <circle cx="12" cy="11" r="2.6" stroke="white" stroke-width="1.8"/>
+          </svg>
+        </span>
+      <span class="brand-text">
+          CiudadAlerta
+          <small>Tarija</small>
+        </span>
+    </a>
+
+    <div class="nav-links">
+      <a href="/reportes">Reportes</a>
+      <a href="/reportes/mapa">Mapa</a>
+      <% if (usuario) { %>
+        <a href="/reportes/nuevo">Nuevo reporte</a>
+        <a href="/perfil">Perfil</a>
+        <a href="/notificaciones">Notificaciones</a>
+        <% if (usuario.rol === 'admin') { %>
+          <a href="/admin/dashboard">Admin</a>
+        <% } %>
+        <span class="user-chip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20 21a8 8 0 10-16 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+            <%= usuario.nombre || usuario.email || 'Usuario' %>
+          </span>
+        <a href="/auth/logout">Cerrar sesión</a>
+      <% } else { %>
+        <a href="/auth/login">Iniciar sesión</a>
+        <a class="btn-primary" href="/auth/register">Registrarse</a>
+      <% } %>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="page-hero">
+    <article class="hero-card">
+        <span class="hero-kicker">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2l9 8-9 12L3 10 12 2Z" stroke="currentColor" stroke-width="1.7" />
+          </svg>
+          CiudadAlerta Tarija
+        </span>
+      <h1 class="hero-title">Reporta problemas de tu barrio sin enredos.</h1>
+      <p class="hero-text">
+        Comparte incidencias, mira el mapa y sigue el estado de cada reporte con una interfaz más clara, moderna y fácil de usar.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="/reportes/mapa">Ver mapa</a>
+        <% if (usuario) { %>
+          <a class="btn-secondary" href="/reportes/nuevo">Nuevo reporte</a>
+        <% } else { %>
+          <a class="btn-secondary" href="/auth/login">Inicia sesión para reportar</a>
+        <% } %>
+      </div>
+    </article>
+  </section>
+
+  <%- include('../../shared/components/report-filters', {
+  action: '/reportes',
+  categorias,
+  filtros,
+  submitLabel: 'Aplicar filtros',
+  allStatesLabel: 'Todos los estados',
+  showZona: true,
+  showCategoria: true,
+  showEstado: true
+  }) %>
+
+  <% if (!reportes || reportes.length === 0) { %>
+    <%- include('../../shared/components/empty-state', {
+    icon: 'reportes',
+    title: 'Aún no hay reportes',
+    message: 'No encontramos reportes con esos filtros.',
+    actionLabel: usuario ? 'Crear reporte' : 'Iniciar sesión',
+    actionHref: usuario ? '/reportes/nuevo' : '/auth/login'
+    }) %>
+  <% } else { %>
+    <section class="reportes-grid">
+      <% reportes.forEach(r => { %>
+        <%- include('../../shared/components/report-card', { r }) %>
+      <% }) %>
+    </section>
+  <% } %>
+</main>
+
+<footer class="site-footer">
+  <p>© <%= new Date().getFullYear() %> CiudadAlerta · Tarija</p>
+</footer>
+</body>
+</html>

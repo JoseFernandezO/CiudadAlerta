@@ -1,0 +1,55 @@
+<%
+const reporte = typeof r === 'undefined' ? {} : r;
+const votosCount = Array.isArray(reporte.votos)
+        ? (reporte.votos[0]?.count ?? reporte.votos.length)
+        : 0;
+const categoria = reporte.categorias || {};
+const estado = reporte.estado || 'pendiente';
+const titulo = reporte.titulo || 'Sin título';
+const zona = reporte.zona || '';
+const fecha = reporte.created_at ? new Date(reporte.created_at).toLocaleDateString('es-BO') : '';
+const foto = Array.isArray(reporte.fotos) && reporte.fotos.length > 0 ? reporte.fotos[0]?.url_imagen : '';
+%>
+
+<a class="reporte-card" href="/reportes/<%= reporte.id %>">
+  <div class="report-thumb">
+    <% if (foto) { %>
+      <img src="<%= foto %>" alt="<%= titulo %>" />
+    <% } else { %>
+      <div class="report-placeholder">
+        <% if (categoria.icono) { %>
+          <span><%= categoria.icono %></span>
+        <% } else { %>
+          <span>📍</span>
+        <% } %>
+      </div>
+    <% } %>
+  </div>
+
+  <div class="report-body">
+    <% if (categoria.nombre) { %>
+      <span class="badge-categoria" style="background:<%= categoria.color_hex || '#3B82F6' %>;">
+        <%= categoria.nombre %>
+      </span>
+    <% } %>
+
+    <h3><%= titulo %></h3>
+
+    <p class="card-meta">
+      <% if (zona) { %>
+        <span><%= zona %></span>
+      <% } else { %>
+        <span>Ubicación no especificada</span>
+      <% } %>
+    </p>
+
+    <div class="card-footer">
+      <%- include('./status-badge', { estado }) %>
+      <span class="votes-pill">👍 <%= votosCount %></span>
+    </div>
+
+    <% if (fecha) { %>
+      <p class="card-fecha"><%= fecha %></p>
+    <% } %>
+  </div>
+</a>

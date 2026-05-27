@@ -1,0 +1,52 @@
+<form class="panel filter-grid" method="GET" action="<%= action %>">
+  <%
+  const showZonaField = typeof showZona === 'undefined' ? true : showZona;
+  const showCategoriaField = typeof showCategoria === 'undefined' ? true : showCategoria;
+  const showEstadoField = typeof showEstado === 'undefined' ? true : showEstado;
+  const submitText = typeof submitLabel === 'undefined' ? 'Filtrar' : submitLabel;
+  const statesLabel = typeof allStatesLabel === 'undefined' ? 'Todos los estados' : allStatesLabel;
+  const zonaValue = filtros?.zona || '';
+  const estadoValue = filtros?.estado || '';
+  const categoriaValue = filtros?.categoria_id || '';
+  const categoriasList = Array.isArray(categorias) ? categorias : [];
+  %>
+
+  <% if (showZonaField) { %>
+    <div>
+      <label for="zona">Zona</label>
+      <input id="zona" name="zona" type="text" value="<%= zonaValue %>" placeholder="Ej. Centro de Tarija" />
+    </div>
+  <% } %>
+
+  <% if (showEstadoField) { %>
+    <div>
+      <label for="estado">Estado</label>
+      <select id="estado" name="estado">
+        <option value=""><%= statesLabel %></option>
+        <% ['pendiente', 'en_proceso', 'resuelto', 'rechazado'].forEach(estado => { %>
+          <option value="<%= estado %>" <%= String(estadoValue) === estado ? 'selected' : '' %>>
+            <%= estado.replace('_', ' ') %>
+          </option>
+        <% }) %>
+      </select>
+    </div>
+  <% } %>
+
+  <% if (showCategoriaField) { %>
+    <div>
+      <label for="categoria_id">Categoría</label>
+      <select id="categoria_id" name="categoria_id">
+        <option value="">Todas las categorías</option>
+        <% categoriasList.forEach(c => { %>
+          <option value="<%= c.id %>" <%= String(categoriaValue) === String(c.id) ? 'selected' : '' %>>
+            <%= c.nombre %>
+          </option>
+        <% }) %>
+      </select>
+    </div>
+  <% } %>
+
+  <div class="filter-actions">
+    <button class="btn-primary" type="submit"><%= submitText %></button>
+  </div>
+</form>

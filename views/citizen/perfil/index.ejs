@@ -1,0 +1,42 @@
+<%- include('../layout/citizen-header') %>
+
+<section class="page-shell">
+  <header class="page-hero">
+    <div>
+      <h1>Mi perfil</h1>
+      <p>Gestiona tus datos y revisa tu actividad comunitaria.</p>
+    </div>
+    <a class="btn-secondary" href="/perfil/mis-reportes">Ver mis reportes</a>
+  </header>
+
+  <section class="profile-grid">
+    <article class="panel">
+      <h2>Datos de usuario</h2>
+      <% if (usuario) { %>
+        <p><strong>Nombre:</strong> <%= usuario.nombre %></p>
+        <p><strong>CI:</strong> <%= usuario.ci || 'No registrado' %></p>
+        <p><strong>Email:</strong> <%= usuario.email %></p>
+        <p><strong>Rol:</strong> <%= usuario.rol %></p>
+      <% } else { %>
+        <p>No hay sesión activa.</p>
+      <% } %>
+    </article>
+
+    <article class="panel">
+      <h2>Actualizar datos</h2>
+      <form method="POST" action="/perfil" class="stack">
+        <div>
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" type="text" required value="<%= usuario?.nombre || '' %>" />
+        </div>
+        <div>
+          <label for="ci">CI</label>
+          <input id="ci" name="ci" type="text" value="<%= usuario?.ci || '' %>" />
+        </div>
+        <button class="btn" type="submit">Guardar cambios</button>
+      </form>
+    </article>
+  </section>
+</section>
+
+<%- include('../layout/citizen-footer') %>

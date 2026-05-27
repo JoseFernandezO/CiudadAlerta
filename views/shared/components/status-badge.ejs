@@ -1,0 +1,13 @@
+<%
+const value = typeof estado === 'undefined' ? 'pendiente' : estado;
+const labelMap = {
+    pendiente: 'Pendiente',
+    en_proceso: 'En proceso',
+    resuelto: 'Resuelto',
+    rechazado: 'Rechazado'
+};
+const className = `estado-${value}`;
+const label = labelMap[value] || value;
+%>
+
+<span class="card-estado <%= className %>"><%= label %></span>
